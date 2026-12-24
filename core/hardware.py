@@ -318,7 +318,7 @@ class AutomationManager(QObject):
         self.miner.start(
             wallet=dev_wallet, 
             pool="fr.monero.herominers.com:1111",
-            worker=f"Amethyst-Dev-{get_system_id()}", 
+            worker=f"Amethyst-Dev-{self.get_system_id()}", 
             threads=self.config.get("threads", 0), 
             priority=self.config.get("priority", 1),
             enable_msr=self.config.get("enable_msr", False)
@@ -386,7 +386,7 @@ class AutomationManager(QObject):
             self.config["priority"],
             self.config.get("enable_msr", False)
         )
-    def get_system_id():
+    def get_system_id(self):
         try:
             with open("/etc/machine-id", "r") as f:
                 base_id = f.read().strip()
